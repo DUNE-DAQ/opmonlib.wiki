@@ -9,7 +9,7 @@ Monotorable objects can then be captured in a `schema` file to create C++ struct
 * [Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html)
 * [Moo](https://brettviren.github.io/moo/buildsys.html#intro)
 
-Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ/timing/tree/feature/op_mon/schema/timing). In general each `.jsonnet` file contains defini``tions of types, and the objects to be monitored using these types. Each `schema` will generate a `struct` containing the objects to be monitored, defined in the `.jsonnet` file. Typically each module may only need one struct; however it is possible to create multiple structs within a module, as demonstrated by the timing module.
+Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ/timing/tree/feature/op_mon/schema/timing). In general each `.jsonnet` file contains definitions of types, and the objects to be monitored using these types. Each `schema` will generate a `struct` containing the objects to be monitored, defined in the `.jsonnet` file. Typically each module may only need one struct; however it is possible to create multiple structs within a module, as demonstrated by the timing module.
 
 ## Filling and collecting structures
 
@@ -31,7 +31,9 @@ FakeCardReader::get_info(opmonlib::InfoCollector& ci, int level=0) {
 }
 ```
 
-It is important at this point to consider whether it is necessary to separate filling from collecting. For example, `opmonlib` may call `get_info()` for information to be collected at a faster rate than the hardware can handle. In this case, one may want to separate the filling and collecting of information into two separate threads. The timing module provides an example of how one can do this using its `InfoGatherer` shown [here](https://github.com/DUNE-DAQ/timing/blob/feature/op_mon/src/InfoGatherer.hpp). `InfoGatherer` provides a template class which can fill different types of information structures. Examples of this are implemented in `TimingHardwareManagerPD1.hpp`:
+**It is important** at this point to consider whether it is necessary to separate filling from collecting. For example, `opmonlib` may call `get_info()` for information to be collected at a faster rate than the hardware can handle. In this case, one may want to separate the filling and collecting of information into two separate threads. 
+
+The timing module provides an example of how one can do this using its `InfoGatherer` shown [here](https://github.com/DUNE-DAQ/timing/blob/feature/op_mon/src/InfoGatherer.hpp). `InfoGatherer` provides a template class which can fill different types of information structures. Examples of this are implemented in `TimingHardwareManagerPD1.hpp`:
 ```
   // monitoring
   InfoGatherer<pdt::timingmon::TimingPDIMasterTLUMonitorData> m_master_monitor_data_gatherer;
