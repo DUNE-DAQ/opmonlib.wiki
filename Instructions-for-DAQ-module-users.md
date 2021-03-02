@@ -1,1 +1,53 @@
-### Getting Started
+# Getting Started
+
+## Define monitorables 
+
+Before using opmonlib it is important to understand and define what needs to be monitored.
+
+Monotorable objects can then be captured in a `schema` file to create c++ structs using `moo`. Documentation and instructions on generating schema data structures and using moo can be found here:
+
+* [Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html)
+* [Moo](https://brettviren.github.io/moo/buildsys.html#intro)
+
+Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ/timing/tree/feature/op_mon/schema/timing). In general each `.jsonnet` file contains definitions of types, and the objects to be monitored using these types. 
+
+Each `schema` will generate a `struct` containing the objects to be monitored defined in the `.jsonnet` file. An example of this is shown here.....
+
+## Filling and collecting structures
+
+Once the information structures have been generated, we need to fill them with data.
+
+For `opmonlib` to collect the relevant information from the DAQ module, define the public `get_info()` function in the DAQ module manager header file as the following:
+```
+void get_info(opmonlib::InfoCollector& ci, int level) override;
+```
+The `InfoCollector` class is used collect the information structures using the `add` function. The `level` defines the level of information the user wants to monitor (e.g. default, detailed, debug, etc.). Default information is defined as `level=0`. An example of how the `get_info` function is implemented for a fake card reader in the `readout` module is shown below:
+```
+void
+FakeCardReader::get_info(opmonlib::InfoCollector& ci, int level=0) {
+  fakecardreaderinfo::Info fcr;
+
+  fcr.packets = m_packet_count_tot.load();
+  fcr.new_packets = m_packet_count.exchange(0);
+  ci.add(fcr);
+}
+```
+
+It is important at this point to consider whether it is necessary to separate filling from collecting. For example, `opmonlib` may call `get_info()` for information to be collected at a faster rate than the hardware can handle. In this case, one may want to separate the filling and collecting of information into two separate threads. The timing module provides an example of how one can do this using its `InfoGatherer` shown [here](https://github.com/DUNE-DAQ/timing/blob/feature/op_mon/src/InfoGatherer.hpp). `InfoGatherer` provides a template class which can fill different types of information structures. Examples of this are implemented in `TimingHardwareManagerPD1.hpp`:
+```
+  // monitoring
+  InfoGatherer<pdt::timingmon::TimingPDIMasterTLUMonitorData> m_master_monitor_data_gatherer;
+  virtual void gather_master_monitor_data(InfoGatherer<pdt::timingmon::TimingPDIMasterTLUMonitorData>& gatherer);
+
+  InfoGatherer<pdt::timingmon::TimingEndpointFMCMonitorData> m_endpoint_monitor_data_gatherer;
+  virtual void gather_endpoint_monitor_data(InfoGatherer<pdt::timingmon::TimingEndpointFMCMonitorData>& gatherer);
+```
+
+## Testing
+
+The level and frequency in which opmonlib is called can be modified manually for testing inside the application framework. To change the frequency and level, modify the following two lines in `Application.cpp`:
+```
+  setenv("DUNEDAQ_OPMON_INTERVAL",    "10",0);
+  setenv("DUNEDAQ_OPMON_LEVEL",  "1",0);
+```
+where `"10"` defines an interval of 10 seconds (?) between each instance of the information being collected, and `"1"` defines a `level` of 1. 
