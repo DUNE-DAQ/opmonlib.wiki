@@ -8,5 +8,5 @@ A general overview of the repository in it's current state can be found here
 
 ## User Documentation
 
-* [[Instructions for DAQ module users|Instrictions-for-DAQ-module-users]]
+* [[Instructions for DAQ module users|Instructions-for-DAQ-module-users]]
 
