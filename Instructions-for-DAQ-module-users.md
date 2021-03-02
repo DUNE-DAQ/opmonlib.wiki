@@ -1,17 +1,15 @@
 # Getting Started
 
-## Define monitorables 
+## Define information structure to be monitored 
 
 Before using opmonlib it is important to understand and define what needs to be monitored.
 
-Monotorable objects can then be captured in a `schema` file to create c++ structs using `moo`. Documentation and instructions on generating schema data structures and using moo can be found here:
+Monotorable objects can then be captured in a `schema` file to create C++ structs using `moo`. Documentation and instructions on generating schema data structures and using moo can be found here:
 
 * [Schema](https://brettviren.github.io/moo/dunedaq-appfwk-schema.html)
 * [Moo](https://brettviren.github.io/moo/buildsys.html#intro)
 
-Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ/timing/tree/feature/op_mon/schema/timing). In general each `.jsonnet` file contains definitions of types, and the objects to be monitored using these types. 
-
-Each `schema` will generate a `struct` containing the objects to be monitored defined in the `.jsonnet` file. An example of this is shown here.....
+Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ/timing/tree/feature/op_mon/schema/timing). In general each `.jsonnet` file contains defini``tions of types, and the objects to be monitored using these types. Each `schema` will generate a `struct` containing the objects to be monitored, defined in the `.jsonnet` file. Typically each module may only need one struct; however it is possible to create multiple structs within a module, as demonstrated by the timing module.
 
 ## Filling and collecting structures
 
