@@ -1,6 +1,12 @@
 Welcome to the opmonlib wiki!
 
-General overview of the repository's content:
+This area provides the general documentation for the operational monitoring library. This is not yet complete, but is to be adapted and maintained in line with the repository.
 
-![UML](https://user-images.githubusercontent.com/66789230/100073338-b0dba700-2e3d-11eb-8c01-a666db45fa20.jpg)
+## Overview
+
+A general overview of the repository in it's current state can be found here
+
+## User Documentation
+
+* [[Instructions for DAQ module users|Instrictions-for-DAQ-module-users]]
 
