@@ -13,13 +13,13 @@ Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ
 
 ## Filling and collecting structures
 
-Once the information structures have been generated, we need to fill them with data.
+Once the information structures have been generated, we need to fill them with data and collect the information for monitoring. 
 
 For `opmonlib` to collect the relevant information from the DAQ module, define the public `get_info()` function in the DAQ module manager header file as the following:
 ```
 void get_info(opmonlib::InfoCollector& ci, int level) override;
 ```
-The `InfoCollector` class is used collect the information structures using the `add` function. The `level` defines the level of information the user wants to monitor (e.g. default, detailed, debug, etc.). Default information is defined as `level=0`. An example of how the `get_info` function is implemented for a fake card reader in the `readout` module is shown below:
+The `InfoCollector` class is used collect the information structures using the `add` function. The `level` defines the level of information the user wants to monitor (e.g. default, detailed, debug, etc.). Default information is defined as `level=0`. An example of how the `get_info` function is implemented in `FakeCardReader.hpp` in the `readout` [module](https://github.com/DUNE-DAQ/readout/blob/develop/plugins/FakeCardReader.cpp):
 ```
 void
 FakeCardReader::get_info(opmonlib::InfoCollector& ci, int level=0) {
@@ -30,6 +30,7 @@ FakeCardReader::get_info(opmonlib::InfoCollector& ci, int level=0) {
   ci.add(fcr);
 }
 ```
+here the information structure `fcr` is filled with the relevant data members, and then added to the `InfoCollector` for monitoring. In this case the filling and collecting is implemented in the same instance.
 
 **It is important** at this point to consider whether it is necessary to separate filling from collecting. For example, `opmonlib` may call `get_info()` for information to be collected at a faster rate than the hardware can handle. In this case, one may want to separate the filling and collecting of information into two separate threads. 
 
