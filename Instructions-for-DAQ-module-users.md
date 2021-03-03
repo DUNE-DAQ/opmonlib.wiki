@@ -46,9 +46,11 @@ The timing module provides an example of how one can do this using its `InfoGath
 
 ## Testing
 
-The level and frequency in which opmonlib is called can be modified manually for testing inside the application framework. To change the frequency and level, modify the following two lines in `Application.cpp`:
+The configuration of `opmonlib` is currently managed through the environmental variables: `DUNEDAQ_OPMON_INTERVAL` and `DUNEDAQ_OPMON_LEVEL`. These can be seen further in `Application.cpp`:
 ```
   setenv("DUNEDAQ_OPMON_INTERVAL",    "10",0);
   setenv("DUNEDAQ_OPMON_LEVEL",  "1",0);
 ```
-where `"10"` defines an interval of 10 seconds (?) between each instance of the information being collected, and `"1"` defines a `level` of 1. 
+here `DUNEDAQ_OPMON_INTERVAL` sets the interval in seconds between each instance of calling `get_info` (currently set to 10 seconds), and `DUNEDAQ_OPMON_LEVEL` allows the user to define the level for `get_info` (currently set to 1). 
+
+Note: To disable operational monitoring set the interval to 0 seconds. 
