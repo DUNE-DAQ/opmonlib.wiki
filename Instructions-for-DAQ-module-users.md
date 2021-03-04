@@ -46,7 +46,7 @@ The timing module provides an example of how one can do this using its `InfoGath
 
 ## Testing
 
-The configuration of `opmonlib` is currently managed through the environmental variables: `DUNEDAQ_OPMON_INTERVAL` and `DUNEDAQ_OPMON_LEVEL`. These can be seen further in `Application.cpp`:
+The configuration of `opmonlib` is currently managed through the environment variables: `DUNEDAQ_OPMON_INTERVAL` and `DUNEDAQ_OPMON_LEVEL`. These can be seen further in `Application.cpp`:
 ```
   setenv("DUNEDAQ_OPMON_INTERVAL",    "10",0);
   setenv("DUNEDAQ_OPMON_LEVEL",  "1",0);
