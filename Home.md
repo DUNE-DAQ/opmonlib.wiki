@@ -40,17 +40,26 @@ The behavior of the output is controlled via the URI that is passed to the `Info
 
 ### Influxopmon plugin
 
-There is an additional output method available using the Influx DB plugin for operational monitoring `influxopmon` to publish the information to a time-series database. Influxopmon converts a JSON object into an influxdb `insert` statement, then inserts the statement into an influx database. Documentation for influxopmon can be found [here](https://github.com/DUNE-DAQ/influxopmon), and can be cloned through "step 3." in "Building".
+There is an additional output method available using the Influx DB plugin for operational monitoring `influxopmon` to publish the information to a time-series database. Influxopmon converts a JSON object into an influxdb `insert` statement, then inserts the statement into an influx database. To access [influxopmon](https://github.com/DUNE-DAQ/influxopmon), clone the plugin as shown in "step 3." in "Building".
 
 The URI for publishing to the test influx DB is at present _(August 2021)_: `influx://188.185.88.195:80/write?db=db1`
 
 Translating that in full, the following is an example of a full daq application command publishing information through influxopmon:
 
-```daq_application -c rest://localhost:12345 --name yourchosenname -i influx://188.185.88.195:80/write?db=db1```
+```
+  daq_application -c rest://localhost:12345 --name yourchosenname -i influx://188.185.88.195:80/write?db=db1
+```
+Full documentation for influxopmon can be found [here](https://github.com/DUNE-DAQ/influxopmon).
 
 ### Visualizing the information in Grafana
 
+[Grafana](https://grafana.com/docs/) is an open source tool for analystics and monitoring of information from databases. Grafana provides a method of monitoring in real-time and has an easy interface with time-series databases such as influx DB. 
 
+An instance of Grafana is available on the NP04 serves and can be accessed on all CERN computers at http://np04-srv-009.cern.ch:3000/. On this instance, the test influx database `https://dbod-testinfluxyd.cern.ch:8095` has been configured as a data source (called **InfluxTest**) meaning all information uploaded to this influx DB is available to view on the NP04 instance of Grafana. 
+
+_Note: If you are not at CERN you can use remote desktops to access the np-04 instance of Grafana. More information is available [here](https://espace.cern.ch/winservices-help/Terminal%20Services/Introduction/Pages/Mac%20client.aspx)_.
+
+Tutorials on using Grafana are available [here](https://grafana.com/docs/), and 
 
 
 
