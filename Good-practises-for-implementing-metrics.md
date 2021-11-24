@@ -23,6 +23,6 @@ An exception to this rules are error counters: errors counters can be left run-r
 
 # Some typical examples
 
-* **Rates**
-* **Errors**
-* **Absolute counters** 
+* **Rates**. We are writing a system that moves data around so rates are the most common type of information to be displayed. They are easy to understand for an inexperience user: if system is stable a rate will look like an horizontal line in a plot and variations will be immediately visible. Rates are also easy to compare with other DAQModules doing the same thing. The best way to implement a rate is to just have simple counters that reset at every `get_info()` call. Then, via the _dashboard_, the counters will be accumulated and turned into a rate with a time derivative.
+* **Absolute counters**. Some counters are expected to be plotted in a table, something like ![](https://user-images.githubusercontent.com/31312964/143276812-093a1267-e51d-467c-8c88-c94d3cba7274.png) 
+then run-related counters are preferable as less operations are required on the dashboard level.
