@@ -11,6 +11,9 @@ Monotorable objects can then be captured in a `schema` file to create C++ struct
 
 Examples of how to write schemas can be found [here](https://github.com/DUNE-DAQ/timing/tree/feature/op_mon/schema/timing). In general each `.jsonnet` file contains definitions of types, and the objects to be monitored using these types. Each `schema` file will generate a C++ header file containing the structures which hold the monitoring data, as defined in the `.jsonnet` file. Typically each module may only need one struct to hold its monitoring information; however it is possible to create multiple nested structs within a schema, which are filled by the same module, as demonstrated by the timing module.
 
+The following provides the instructions to implement your metrics. 
+While [here](https://github.com/DUNE-DAQ/opmonlib/wiki/Good-practises-for-implementing-metrics) you can find a style guide for the metrics according to the typical usage in DUNE DAQ.
+
 ## Filling and collecting structures
 
 Once the information structures have been generated, we need to fill them with data and collect the information for monitoring. 
